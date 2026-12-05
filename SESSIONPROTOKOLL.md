@@ -3,18 +3,24 @@
 Zweck: Kontext für neue Chats. Zu Beginn sagen: „Lies `SESSIONPROTOKOLL.md` im Repository dilitzd/dilitzd-karten und arbeite dort weiter.“
 Neue Sitzungen tragen oben im Abschnitt „Verlauf“ ein (neueste zuerst). Regeln und Aufbau: `CLAUDE.md`, Funktionen: `README.md`.
 
-## 1. Stand (v2.1.1)
+## 1. Stand (v2.2.0)
 - Web-App für Kunden- und Mitgliedskarten, veröffentlicht über GitHub Pages: https://dilitzd.github.io/dilitzd-karten/ (Repository öffentlich, enthält keine Karten).
 - Am iPhone über Safari → „Zum Home-Bildschirm“ als Web-App installiert (von Matthias bestätigt).
 - Funktionen: Farbe je Karte, „+“-Formular mit Vorschau (EAN-13, Code 128, QR-Code, nur Nummer), Karte aus Foto (zxing-wasm lokal in `lib/`), große Ansicht zum Scannen, Liste einfügen/kopieren, offline nutzbar.
+- Gestaltung nach Designkonzept (5.12.2026): hell/dunkel nach System, Akzent Mint, Fehler Aprikot.
 - Karten liegen nur im iPhone (`localStorage`). Sicherung: „⋯“ → „Liste kopieren“ → in Notizen.
 
 ## 2. Offene Punkte
+- **v2.2.0 am iPhone prüfen:** Hell/Dunkel, Statusleiste im Home-Bildschirm-Modus, neues Symbol (altes Symbol löschen und neu hinzufügen – vorher Liste kopieren!).
+- Farbvorgaben der Karten enthalten noch alte Töne (Sand, Hellblau, Grün, Fast-Schwarz) – als Geschäftsfarben belassen; bei Bedarf entfernen.
 - **Am iPhone testen:** Start ohne Netz (Flugmodus); Scan an der Kasse (EAN-13, z. B. Supermarkt) und QR bei Kontrolle; „Aus Foto lesen“ mit echten Fotos (auch HEIC) – stimmen Code und Farbvorschlag?
 - Prüfen, ob die Karten nach Löschen/Neuanlegen des Home-Bildschirm-Symbols erhalten bleiben (nicht sicher bekannt) – vorher Liste kopieren.
 - Altes Scriptable-Skript/Widget „Karten“ am iPhone von Hand löschen (Matthias).
 
 ## 3. Verlauf
+### 2026-12-05
+- **v2.2.0:** Umstellung auf das neue Designkonzept (Grau, hell/dunkel, Mint, Aprikot), Wunsch Matthias „überall, strikt“. Schrift bleibt Systemschrift; Geschäftsfarben und Code schwarz auf Weiß bleiben.
+
 ### 2026-11-17 (Start des Repositorys)
 - **v2.0.0:** App aus `Widgets` (`web/karten`, v1.25.0) hierher umgezogen. Wunsch Matthias: kein Hell/Dunkel, sondern Farbe je Geschäft; „+“-Knopf mit Eingabefeldern für Strichcodes und QR-Codes. Umgesetzt: 12 Farbvorgaben + Farbrad, Schrift passt sich der Kartenfarbe an, Code immer dunkel auf Weiß, Art wird beim Tippen vorgeschlagen, Live-Vorschau. In `Widgets` alles zu Karten entfernt (v1.30.0).
 - `CLAUDE.md` angelegt.

@@ -2,7 +2,8 @@
 
 Kunden- und Mitgliedskarten als Web-App für den Home-Bildschirm (iPhone, ohne Netz nutzbar).
 
-- **Jede Karte in der Farbe ihres Geschäfts/Vereins** (Auswahl oder eigenes Farbrad), Schrift passt sich automatisch an (hell/dunkel je nach Farbe). Kein Hell-/Dunkelmodus.
+- **Jede Karte in der Farbe ihres Geschäfts/Vereins** (Auswahl oder eigenes Farbrad), Schrift passt sich automatisch an (hell/dunkel je nach Farbe).
+- **Hell und dunkel** nach Systemeinstellung des iPhones (Designkonzept: Pale Gray, Akzent Soft Mint, Fehler auf Aprikot). Die große Ansicht mit dem Code bleibt immer hell.
 - **„+“ oben rechts:** neue Karte – Name, Farbe, Art (Strichcode EAN-13, Strichcode Code 128, QR-Code, nur Nummer), Code, angezeigte Nummer, Beschreibung; Vorschau beim Tippen. Die Art wird beim Tippen vorgeschlagen (12–13 Ziffern → EAN-13, Link/Umlaute/lang → QR, sonst Code 128), bis man selbst eine wählt.
 - **Aus Foto lesen** (im Formular oder Menü „+ Karte aus Foto“): Foto aufnehmen oder aus der Mediathek wählen → Code und Art werden erkannt, die Farbe aus dem Foto vorgeschlagen; nur den Namen selbst eintragen. Liest EAN-13, UPC-A (wird zu EAN-13), Code 128 und QR; andere Codes (z. B. EAN-8, Code 39, Data Matrix) werden als Nummer übernommen. Läuft im Gerät, das Foto wird nicht gespeichert.
 - **Antippen:** große Ansicht, Code dunkel auf Weiß (für Kassenscanner), oben Band in der Kartenfarbe; Wischen = nächste Karte; Bildschirm bleibt an (wenn das Gerät es erlaubt).
@@ -32,7 +33,7 @@ Am iPhone: Adresse in Safari öffnen → Teilen → „Zum Home-Bildschirm“.
 [{"name":"Supermarkt","format":"ean13","code":"4006381333931","farbe":"#D7262E"},
  {"name":"Verein","format":"qr","code":"…","nummer":"123","beschreibung":"Mitglied","farbe":"#1F4E9C"}]
 ```
-`format`: `ean13`, `code128`, `qr`, `nummer`; `farbe` als `#RRGGBB` (fehlt sie, wird Grau genommen).
+`format`: `ean13`, `code128`, `qr`, `nummer`; `farbe` als `#RRGGBB` (fehlt sie, wird Stone Gray `#BDBEBF` genommen).
 
 ## Prüfen
 ```

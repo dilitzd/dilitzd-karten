@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.2.0 – 05.12.2026
+- **Neues Designkonzept** (`dilitzd/Widgets` → `design/Designkonzept.md`): Grau als Hauptfarbe, keine Verläufe, keine Beige-/Brauntöne. Oberfläche jetzt **hell und dunkel** nach Systemeinstellung (bisher fest dunkel; Entscheidung Matthias 5.12.2026). Schrift bleibt Systemschrift.
+- Akzent Soft Mint `#87AF9F` („+“, Speichern, Auswahl; Text darauf Charcoal). Fehler als Aprikot-Fläche mit „⚠“ statt Pastellrot.
+- Karten flach in der Geschäftsfarbe (ohne Verlauf), Rundung 20. Karten ohne Farbe: Stone Gray `#BDBEBF` statt `#4A4A4A`. Code bleibt dunkel auf Weiß.
+- App-Symbol neu: Pale Gray, KARTEN in Charcoal, Querstrich Mint. `sw.js` karten-5.
+- Geprüft: `tests/browser.js` ohne Fehler, zxing liest alle Codes, `codes.js | codes.py` ok. Am iPhone noch ungetestet (Dunkelmodus, Statusleiste, Scan an der Kasse).
+
 ## v2.1.1 – 17.11.2026
 - **App-Symbol neu:** Schriftzug KARTEN in gesperrten Versalien (weiß) mit Querstrich in Sand auf Grauverlauf – wie die Profilbilder, ohne Strichcode. Generator `werkzeuge/symbol.py`.
 

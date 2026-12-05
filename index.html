@@ -6,112 +6,133 @@
 <title>Karten</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Karten">
-<meta name="theme-color" content="#1C1C1C">
-<meta name="color-scheme" content="dark">
-<link rel="apple-touch-icon" href="symbol-180.png?v=2">
+<meta name="theme-color" content="#EDEEF0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#353636" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="apple-touch-icon" href="symbol-180.png?v=3">
 <link rel="manifest" href="manifest.webmanifest">
 <!--
   Karten – Kunden- und Mitgliedskarten als Web-App (Home-Bildschirm, ohne Netz nutzbar).
-  Feste Gestaltung (kein Hell/Dunkel): Seite im Grauverlauf, jede Karte in der Farbe ihres Geschäfts/Vereins,
-  Code immer dunkel auf weißem Feld (Kassenscanner).
+  Gestaltung nach Designkonzept (Widgets/design/Designkonzept.md): hell/dunkel nach Systemeinstellung, Seite Pale Gray,
+  Akzent Soft Mint („+“, Auswahl), Fehler auf Aprikot. Jede Karte in der Farbe ihres Geschäfts/Vereins (ohne Farbe: Stone Gray),
+  Code immer dunkel auf weißem Feld (Kassenscanner); die große Ansicht bleibt immer hell.
   „+“ oben rechts: neue Karte mit Name, Farbe, Art (EAN-13, Code 128, QR-Code, nur Nummer), Code und Vorschau.
   „Aus Foto lesen“: Code, Art und Farbe aus einem Foto der Karte (zxing-wasm in lib/, läuft im Gerät, lädt erst bei Bedarf).
   Die Karten liegen NUR im Speicher dieses Geräts (localStorage) – nie im Code, nie auf dem Server.
   Codes werden lokal erzeugt: codes.js.
 -->
 <style>
+  /* Designkonzept 05.12.2026 (Widgets/design/Designkonzept.md, Abschnitt 10) – hell/dunkel nach Systemeinstellung */
   :root {
-    --hg-oben: #3C3C3C; --hg-unten: #1C1C1C; --text: #FFFFFF; --text2: #D0D0D0; --grau: #8E8E8E;
-    --sand: #C8AA80; --rot: #F28B82; --rand: #FFFFFF1A; --eingabe: #2A2A2A;
+    color-scheme: light dark;
+    --snow: #FAFBFC; --pale: #EDEEF0; --silver: #D3D4D5; --stone: #BDBEBF; --mist: #ADAEAF;
+    --mint: #87AF9F; --navy: #354865; --char: #2B2C2D; --text-2: #696A6B; --signal: #EDC9AD;
+    --accent: var(--mint); --on-accent: #2B2C2D;
+    --radius-card: 20px; --radius-button: 12px;
+    --space-xs: 4px; --space-s: 8px; --space-m: 16px; --space-l: 24px; --space-xl: 40px; --space-xxl: 64px;
+    --hairline: 0.5px solid var(--mist);
+    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --snow: #2B2C2D; --pale: #353636; --silver: #4A4A4B; --stone: #5D5D5E; --mist: #6B6C6C;
+      --navy: #CAD9EF; --char: #FAFBFC; --text-2: #BCBDBE; }
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; min-height: 100%; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; color: var(--text);
-    background: linear-gradient(var(--hg-oben), var(--hg-unten)) fixed; background-color: var(--hg-unten);
-    padding: calc(env(safe-area-inset-top) + 14px) 16px calc(env(safe-area-inset-bottom) + 24px); }
-  header { display: flex; align-items: center; gap: 6px; margin: 0 auto 16px; max-width: 980px; }
-  .rubrik { font-size: 12px; font-weight: 600; letter-spacing: .18em; color: var(--grau); text-transform: uppercase; margin-right: auto; }
+  body { font-family: var(--font); color: var(--char); background: var(--pale);
+    padding: calc(env(safe-area-inset-top) + 8px) 16px calc(env(safe-area-inset-bottom) + 24px); }
+  header { display: flex; align-items: center; gap: 4px; margin: 0 auto 16px; max-width: 980px; }
+  .rubrik { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--text-2); text-transform: uppercase; margin-right: auto; }
   button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-  .knopf { font-size: 22px; line-height: 1; padding: 6px 8px; color: var(--grau); }
-  .plus { width: 36px; height: 36px; border-radius: 18px; background: var(--sand); color: #1C1C1C; font-size: 24px; font-weight: 500; line-height: 36px; text-align: center; }
-  .liste { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); max-width: 980px; margin: 0 auto; }
+  .knopf { font-size: 22px; line-height: 1; min-width: 44px; min-height: 44px; color: var(--char); }
+  .plus { width: 44px; height: 44px; border-radius: 22px; background: var(--accent); color: var(--on-accent); font-size: 26px; font-weight: 400; line-height: 44px; text-align: center; }
+  .liste { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); max-width: 980px; margin: 0 auto; }
 
-  /* Karte: Farbe des Geschäfts, oben Name, unten weißes Feld mit dem Code */
-  .kachel { aspect-ratio: 1.75 / 1; border-radius: 18px; padding: 14px 14px 12px; display: flex; flex-direction: column; gap: 10px;
-    width: 100%; text-align: left; color: var(--kt); background: linear-gradient(160deg, color-mix(in srgb, var(--kf) 82%, #FFFFFF), var(--kf) 55%, color-mix(in srgb, var(--kf) 80%, #000000)); }
-  .kachel .kopf { display: flex; flex-direction: column; gap: 3px; min-height: 0; }
-  .kachel .titel { font-size: 14px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; overflow-wrap: anywhere; }
-  .kachel .text { font-size: 12px; opacity: .8; }
-  .feld { margin-top: auto; background: #FFFFFF; color: #111111; border-radius: 12px; padding: 10px 12px 8px; display: flex; flex-direction: column; align-items: center; }
+  /* Karte: Farbe des Geschäfts (ohne Verlauf), oben Name, unten weißes Feld mit dem Code */
+  .kachel { aspect-ratio: 1.75 / 1; border-radius: var(--radius-card); padding: 16px 16px 12px; display: flex; flex-direction: column; gap: 8px;
+    width: 100%; text-align: left; color: var(--kt); background: var(--kf); box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--mist) 60%, transparent); }
+  .kachel .kopf { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+  .kachel .titel { font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; overflow-wrap: anywhere; }
+  .kachel .text { font-size: 13px; opacity: .8; }
+  /* Code immer #111111 auf Weiß (Kassenscanner) – unabhängig von hell/dunkel */
+  .feld { margin-top: auto; background: #FFFFFF; color: #111111; border-radius: var(--radius-button); padding: 10px 12px 8px; display: flex; flex-direction: column; align-items: center; }
   .feld svg.strich { width: 100%; height: 54px; display: block; }
   .feld .qrzeile { display: flex; align-items: center; gap: 12px; width: 100%; }
   .feld svg.qr { width: 84px; height: 84px; flex: none; display: block; }
-  .nr { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: #3C3C3C; margin-top: 4px; text-align: center; overflow-wrap: anywhere; }
+  .nr { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: #2B2C2D; margin-top: 4px; text-align: center; overflow-wrap: anywhere; }
   .feld .qrzeile .nr { font-size: 14px; text-align: left; margin: 0; }
   .nr.gross { font-size: 24px; color: #111111; letter-spacing: .04em; margin: 6px 0; }
-  .fehler { color: var(--rot); font-size: 13px; min-height: 1em; margin-top: 6px; }
-  .feld .fehler { color: #C0392B; margin: 0; }
+  /* Fehler: Aprikot-Fläche, Charcoal-Text, immer mit Symbol */
+  .fehler { font-size: 13px; line-height: 1.4; margin-top: 8px; color: #2B2C2D; }
+  .fehler:not(:empty) { background: var(--signal); border-radius: var(--radius-button); padding: 8px 12px; }
+  .fehler:not(:empty)::before { content: "⚠ "; }
+  .feld .fehler { margin: 0; font-size: 12px; padding: 4px 8px; }
 
-  .leer { grid-column: 1 / -1; text-align: center; color: var(--text2); font-size: 15px; line-height: 1.5; margin-top: 16vh; }
-  .leer .linie { width: 110px; height: 1px; background: var(--sand); margin: 16px auto; }
-  .leer button { display: inline-block; margin: 6px; padding: 12px 18px; border-radius: 12px; }
-  .haupt { background: var(--sand); color: #1C1C1C; font-weight: 600; }
-  .zweit { background: #FFFFFF14; color: var(--text); }
+  .leer { grid-column: 1 / -1; text-align: center; color: var(--text-2); font-size: 15px; line-height: 1.5; margin-top: 16vh; }
+  .leer .linie { width: 110px; border-top: var(--hairline); margin: 16px auto; }
+  .leer button { display: inline-block; margin: 4px; min-height: 44px; padding: 12px 16px; border-radius: var(--radius-button); }
+  .haupt { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .zweit { background: var(--snow); color: var(--char); }
 
-  /* große Ansicht: Code dunkel auf Weiß, oben Band in der Kartenfarbe */
+  /* große Ansicht: bleibt immer hell – Code dunkel auf Weiß, oben Band in der Kartenfarbe */
   #gross { position: fixed; inset: 0; background: #FFFFFF; color: #111111; display: none; flex-direction: column; align-items: center; touch-action: pan-y; z-index: 5; }
   #gross.offen { display: flex; }
-  #gross .band { width: 100%; padding: calc(env(safe-area-inset-top) + 8px) 12px 18px; background: var(--kf); color: var(--kt); }
+  #gross .band { width: 100%; padding: calc(env(safe-area-inset-top) + 4px) 8px 16px; background: var(--kf); color: var(--kt); }
   #gross .band .knoepfe { display: flex; justify-content: space-between; }
-  #gross .band .knoepfe button { font-size: 16px; padding: 8px; opacity: .85; }
-  #gross .band .titel { text-align: center; font-size: 17px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; margin-top: 4px; }
+  #gross .band .knoepfe button { font-size: 16px; min-height: 44px; padding: 8px; opacity: .85; }
+  #gross .band .titel { text-align: center; font-size: 17px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-top: 4px; }
   #gross .band .text { text-align: center; font-size: 13px; opacity: .8; margin-top: 4px; }
-  #grossInhalt { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; }
+  #grossInhalt { flex: 1; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
   #grossInhalt svg.strich { width: 100%; max-width: 640px; height: 28vh; max-height: 220px; display: block; }
   #grossInhalt svg.qr { width: min(78vw, 52vh, 420px); height: min(78vw, 52vh, 420px); display: block; }
-  #grossInhalt .nr { font-size: 18px; margin-top: 10px; }
+  #grossInhalt .nr { font-size: 18px; margin-top: 8px; }
   #grossInhalt .nr.gross { font-size: 34px; }
-  #gross .unten { display: flex; flex-direction: column; align-items: center; gap: 10px; padding-bottom: calc(env(safe-area-inset-bottom) + 14px); }
+  #gross .unten { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-bottom: calc(env(safe-area-inset-bottom) + 16px); }
   #gross .pfeile { display: flex; gap: 40px; }
-  #gross .pfeile button { font-size: 28px; color: #8E8E8E; padding: 4px 14px; }
-  #gross .punkte { display: flex; gap: 6px; }
-  #gross .punkte i { width: 6px; height: 6px; border-radius: 3px; background: #D0D0D0; } #gross .punkte i.an { background: #8E8E8E; }
+  #gross .pfeile button { font-size: 28px; color: #696A6B; min-width: 44px; min-height: 44px; }
+  #gross .punkte { display: flex; gap: 8px; }
+  #gross .punkte i { width: 6px; height: 6px; border-radius: 3px; background: #D3D4D5; } #gross .punkte i.an { background: #696A6B; }
 
-  /* Dialoge */
-  dialog { border: 0; border-radius: 18px; padding: 20px; width: min(94vw, 460px); max-height: 92vh; overflow: auto; color: var(--text);
-    background: linear-gradient(var(--hg-oben), var(--hg-unten)); box-shadow: 0 10px 40px #0008; }
-  dialog::backdrop { background: #000A; }
-  dialog h2 { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--grau); }
-  label, .lbl { display: block; font-size: 12px; color: var(--grau); margin: 12px 0 5px; }
-  input, textarea { width: 100%; font: 16px -apple-system, system-ui, sans-serif; color: var(--text); background: var(--eingabe);
-    border: 1px solid var(--rand); border-radius: 10px; padding: 10px; }
+  /* Dialoge: Snow White auf abgedunkelter Seite, ohne Verlauf */
+  dialog { border: 0; border-radius: var(--radius-card); padding: 24px 16px 16px; width: min(94vw, 460px); max-height: 92vh; overflow: auto; color: var(--char);
+    background: var(--snow); box-shadow: 0 8px 32px rgba(0,0,0,.12); }
+  dialog::backdrop { background: rgba(0,0,0,.4); }
+  dialog h2 { margin: 0 0 16px; font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--text-2); }
+  label, .lbl { display: block; font-size: 13px; color: var(--text-2); margin: 16px 0 4px; }
+  input, textarea { width: 100%; font: 16px var(--font); color: var(--char); background: var(--pale);
+    border: 0; border-radius: var(--radius-button); padding: 12px; min-height: 44px; }
+  input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
+  input::placeholder, textarea::placeholder { color: var(--text-2); }
   input.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
   textarea { height: 150px; font: 13px ui-monospace, Menlo, monospace; }
-  .arten { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .arten button { padding: 10px 6px; border-radius: 10px; background: var(--eingabe); border: 1px solid var(--rand); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
-  .arten button small { color: var(--grau); font-size: 11px; }
-  .arten button.an { border-color: var(--sand); color: var(--sand); }
+  .arten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .arten button { min-height: 44px; padding: 8px; border-radius: var(--radius-button); background: var(--pale); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .arten button small { color: var(--text-2); font-size: 11px; }
+  .arten button.an { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .arten button.an small { color: var(--on-accent); }
   .arten svg { width: 22px; height: 16px; fill: currentColor; }
   .farben { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .farben button { width: 32px; height: 32px; border-radius: 16px; box-shadow: 0 0 0 1px #FFFFFF33 inset; }
-  .farben button.an { outline: 2px solid var(--sand); outline-offset: 2px; }
-  .farben label { margin: 0; position: relative; width: 32px; height: 32px; border-radius: 16px; overflow: hidden; color: var(--text);
-    background: conic-gradient(#F28B82, #F6C800, #A8E6A1, #78D2F0, #6A3D9A, #F28B82); display: flex; align-items: center; justify-content: center; font-size: 18px; }
-  .farben label.an { outline: 2px solid var(--sand); outline-offset: 2px; }
-  .farben input[type=color] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; padding: 0; border: 0; }
+  .farben button { position: relative; width: 32px; height: 32px; border-radius: 16px; box-shadow: inset 0 0 0 0.5px var(--mist); }
+  .farben button::after, .farben label::after { content: ""; position: absolute; inset: -6px; }   /* antippbar 44 × 44 */
+  .farben button.an { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .farben label { margin: 0; position: relative; width: 32px; height: 32px; border-radius: 16px; color: var(--char);
+    background: var(--pale); box-shadow: inset 0 0 0 0.5px var(--mist); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+  .farben label.an { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .farben input[type=color] { position: absolute; inset: -6px; opacity: 0; z-index: 1; width: 100%; height: 100%; padding: 0; border: 0; min-height: 0; }
   .vorschau { margin-top: 16px; }
   .vorschau .kachel { pointer-events: none; }
-  .zeile { display: flex; gap: 10px; justify-content: flex-end; margin-top: 18px; flex-wrap: wrap; }
-  .zeile button { padding: 10px 14px; border-radius: 10px; font-size: 15px; }
-  .gefahr { color: var(--rot); margin-right: auto; }
-  .menue button { display: block; width: 100%; text-align: left; padding: 12px 4px; font-size: 16px; border-bottom: 1px solid var(--rand); }
-  .foto { display: flex; align-items: center; gap: 10px; width: 100%; padding: 12px; border-radius: 12px; background: #FFFFFF14; font-size: 15px; font-weight: 600; color: var(--sand); }
+  .zeile { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+  .zeile button { min-height: 44px; padding: 8px 16px; border-radius: var(--radius-button); font-size: 15px; background: var(--pale); }
+  .zeile button.haupt { background: var(--accent); }
+  .gefahr { margin-right: auto; }
+  .menue button { display: block; width: 100%; text-align: left; min-height: 44px; padding: 12px 4px; font-size: 16px; border-bottom: var(--hairline); }
+  .foto { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; padding: 12px; border-radius: var(--radius-button); background: var(--pale); font-size: 15px; font-weight: 600; color: var(--char); }
   .foto svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; flex: none; }
-  #fotoStatus { font-size: 12px; color: var(--grau); min-height: 1em; margin-top: 6px; line-height: 1.4; }
-  #fotoStatus.fehler { color: var(--rot); }
-  .hinweis { font-size: 12px; color: var(--grau); line-height: 1.45; margin-top: 10px; }
+  #fotoStatus { font-size: 13px; color: var(--text-2); min-height: 1em; margin-top: 8px; line-height: 1.4; }
+  #fotoStatus.fehler { color: #2B2C2D; }
+  .hinweis { font-size: 13px; color: var(--text-2); line-height: 1.45; margin-top: 16px; }
 </style>
 </head>
 <body>
@@ -169,9 +190,9 @@
 <script>
 "use strict";
 const SPEICHER = "karten-v1";
-const STANDARD = "#4A4A4A";
+const STANDARD = "#BDBEBF";   // Stone Gray (Designkonzept) für Karten ohne Farbe
 // Auswahl im Formular; jede andere Farbe über das Farbrad
-const FARBEN = ["#4A4A4A", "#1C1C1C", "#D7262E", "#E85D04", "#F6C800", "#1F7A3D", "#A8E6A1", "#1F4E9C", "#78D2F0", "#6A3D9A", "#C8AA80", "#F2F2F2"];
+const FARBEN = ["#BDBEBF", "#1C1C1C", "#D7262E", "#E85D04", "#F6C800", "#1F7A3D", "#A8E6A1", "#1F4E9C", "#78D2F0", "#6A3D9A", "#C8AA80", "#F2F2F2"];
 const ARTEN = ["ean13", "code128", "qr", "nummer"];
 const $ = id => document.getElementById(id);
 const istFarbe = f => typeof f === "string" && /^#[0-9a-f]{6}$/i.test(f);
@@ -185,7 +206,7 @@ function pruefen(k) { if (k.format === "ean13") return ean13(k.code); if (k.form
 // Schrift auf der Karte: dunkel auf hellen Farben, weiß auf dunklen
 function textFarbe(hex) {
   const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(c => c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#1C1C1C" : "#FFFFFF";
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.4 ? "#2B2C2D" : "#FAFBFC";   // Charcoal / Snow White
 }
 const farbStil = k => { const f = istFarbe(k.farbe) ? k.farbe : STANDARD; return `--kf:${f};--kt:${textFarbe(f)}`; };
 
@@ -241,10 +262,12 @@ function zeigeGross(i) {
   $("grossInhalt").innerHTML = codeTeil(k, true);
   $("punkte").innerHTML = karten.length > 1 ? karten.map((_, j) => `<i class="${j === aktuell ? "an" : ""}"></i>`).join("") : "";
   $("zurueck").style.visibility = $("weiter").style.visibility = karten.length > 1 ? "visible" : "hidden";
-  document.querySelector('meta[name="theme-color"]').content = istFarbe(k.farbe) ? k.farbe : STANDARD;
+  themaFarbe(istFarbe(k.farbe) ? k.farbe : STANDARD);
   if (!$("gross").classList.contains("offen")) { $("gross").classList.add("offen"); wachHalten(true); history.pushState({ gross: 1 }, ""); }
 }
-function schliesseGross() { $("gross").classList.remove("offen"); wachHalten(false); document.querySelector('meta[name="theme-color"]').content = "#1C1C1C"; }
+function schliesseGross() { $("gross").classList.remove("offen"); wachHalten(false); themaFarbe(null); }
+// Leiste oben: in der großen Ansicht Kartenfarbe, sonst wieder hell/dunkel (Werte aus den meta-Angaben)
+function themaFarbe(f) { document.querySelectorAll('meta[name="theme-color"]').forEach(m => { m.dataset.vorher = m.dataset.vorher || m.content; m.content = f || m.dataset.vorher; }); }
 $("grossZu").onclick = () => history.state && history.state.gross ? history.back() : schliesseGross();
 window.addEventListener("popstate", schliesseGross);
 $("zurueck").onclick = () => zeigeGross(aktuell - 1);
