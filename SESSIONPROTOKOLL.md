@@ -3,21 +3,25 @@
 Zweck: Kontext für neue Chats. Zu Beginn sagen: „Lies `SESSIONPROTOKOLL.md` im Repository dilitzd/dilitzd-karten und arbeite dort weiter.“
 Neue Sitzungen tragen oben im Abschnitt „Verlauf“ ein (neueste zuerst). Regeln und Aufbau: `CLAUDE.md`, Funktionen: `README.md`.
 
-## 1. Stand (v2.2.0)
+## 1. Stand (v2.3.0)
 - Web-App für Kunden- und Mitgliedskarten, veröffentlicht über GitHub Pages: https://dilitzd.github.io/dilitzd-karten/ (Repository öffentlich, enthält keine Karten).
 - Am iPhone über Safari → „Zum Home-Bildschirm“ als Web-App installiert (von Matthias bestätigt).
 - Funktionen: Farbe je Karte, „+“-Formular mit Vorschau (EAN-13, Code 128, QR-Code, nur Nummer), Karte aus Foto (zxing-wasm lokal in `lib/`), große Ansicht zum Scannen, Liste einfügen/kopieren, offline nutzbar.
-- Gestaltung nach Designkonzept (5.12.2026): hell/dunkel nach System, Akzent Mint, Fehler Aprikot.
+- Gestaltung nach Designkonzept (Repository `dilitzd/Designkonzept`, Stand 6.12.2026): hell/dunkel nach System, Akzent Mint, Fehler Aprikot, Schrift Manrope (lokal).
 - Karten liegen nur im iPhone (`localStorage`). Sicherung: „⋯“ → „Liste kopieren“ → in Notizen.
 
 ## 2. Offene Punkte
-- **v2.2.0 am iPhone prüfen:** Hell/Dunkel, Statusleiste im Home-Bildschirm-Modus, neues Symbol (altes Symbol löschen und neu hinzufügen – vorher Liste kopieren!).
+- App-Symbol nutzt noch Inter (`werkzeuge/symbol.py`) – auf Manrope umstellen? Dann Symbol am iPhone neu anlegen (vorher Liste kopieren).
+- **v2.2.0/v2.3.0 am iPhone prüfen:** Schrift Manrope (auch offline), Hell/Dunkel, Statusleiste im Home-Bildschirm-Modus, neues Symbol (altes Symbol löschen und neu hinzufügen – vorher Liste kopieren!).
 - Farbvorgaben der Karten enthalten noch alte Töne (Sand, Hellblau, Grün, Fast-Schwarz) – als Geschäftsfarben belassen; bei Bedarf entfernen.
 - **Am iPhone testen:** Start ohne Netz (Flugmodus); Scan an der Kasse (EAN-13, z. B. Supermarkt) und QR bei Kontrolle; „Aus Foto lesen“ mit echten Fotos (auch HEIC) – stimmen Code und Farbvorschlag?
 - Prüfen, ob die Karten nach Löschen/Neuanlegen des Home-Bildschirm-Symbols erhalten bleiben (nicht sicher bekannt) – vorher Liste kopieren.
 - Altes Scriptable-Skript/Widget „Karten“ am iPhone von Hand löschen (Matthias).
 
 ## 3. Verlauf
+### 2026-12-06
+- **v2.3.0:** Designkonzept Stand 06.12.2026 übernommen („Karten mit neuem Design aktualisieren“). Einzige Änderung für Karten: Schrift Manrope statt Systemschrift, lokal in `fonts/`. Akzent bleibt Mint (kein Ort). App-Symbol unverändert.
+
 ### 2026-12-05
 - **v2.2.0:** Umstellung auf das neue Designkonzept (Grau, hell/dunkel, Mint, Aprikot), Wunsch Matthias „überall, strikt“. Schrift bleibt Systemschrift; Geschäftsfarben und Code schwarz auf Weiß bleiben.
 

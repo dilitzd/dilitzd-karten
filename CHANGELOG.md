@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.3.0 – 06.12.2026
+- **Designkonzept Stand 06.12.2026** (jetzt eigenes Repository `dilitzd/Designkonzept`): Schrift **Manrope** statt Systemschrift, auch für Nummern unter den Codes (Ziffern gleich breit). Farben, Akzent (Standard Soft Mint) und Aprikot unverändert.
+- Manrope (SIL Open Font License) lokal in `fonts/` (ca. 40 KB), im Offline-Speicher enthalten (`sw.js` karten-6). Kein Laden aus dem Netz.
+- Geprüft: `tests/browser.js` ohne Fehler, Manrope geladen, zxing liest EAN-13, QR und Code 128 in Liste und großer Ansicht. Am iPhone noch ungetestet.
+
 ## v2.2.0 – 05.12.2026
 - **Neues Designkonzept** (`dilitzd/Widgets` → `design/Designkonzept.md`): Grau als Hauptfarbe, keine Verläufe, keine Beige-/Brauntöne. Oberfläche jetzt **hell und dunkel** nach Systemeinstellung (bisher fest dunkel; Entscheidung Matthias 5.12.2026). Schrift bleibt Systemschrift.
 - Akzent Soft Mint `#87AF9F` („+“, Speichern, Auswahl; Text darauf Charcoal). Fehler als Aprikot-Fläche mit „⚠“ statt Pastellrot.

@@ -15,7 +15,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <!--
   Karten – Kunden- und Mitgliedskarten als Web-App (Home-Bildschirm, ohne Netz nutzbar).
-  Gestaltung nach Designkonzept (Widgets/design/Designkonzept.md): hell/dunkel nach Systemeinstellung, Seite Pale Gray,
+  Gestaltung nach Designkonzept (Repository dilitzd/Designkonzept, Stand 06.12.2026): hell/dunkel nach Systemeinstellung, Seite Pale Gray,
+  Schrift Manrope (lokal in fonts/, läuft ohne Netz),
   Akzent Soft Mint („+“, Auswahl), Fehler auf Aprikot. Jede Karte in der Farbe ihres Geschäfts/Vereins (ohne Farbe: Stone Gray),
   Code immer dunkel auf weißem Feld (Kassenscanner); die große Ansicht bleibt immer hell.
   „+“ oben rechts: neue Karte mit Name, Farbe, Art (EAN-13, Code 128, QR-Code, nur Nummer), Code und Vorschau.
@@ -24,7 +25,14 @@
   Codes werden lokal erzeugt: codes.js.
 -->
 <style>
-  /* Designkonzept 05.12.2026 (Widgets/design/Designkonzept.md, Abschnitt 10) – hell/dunkel nach Systemeinstellung */
+  /* Designkonzept 06.12.2026 (dilitzd/Designkonzept, tokens.css) – hell/dunkel nach Systemeinstellung, Akzent Standard Mint */
+  /* Manrope lokal (fonts/, OFL) – nie von einem CDN laden, die App muss offline laufen */
+  @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+    src: url(fonts/manrope-latin.woff2) format("woff2");
+    unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap;
+    src: url(fonts/manrope-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF; }
   :root {
     color-scheme: light dark;
     --snow: #FAFBFC; --pale: #EDEEF0; --silver: #D3D4D5; --stone: #BDBEBF; --mist: #ADAEAF;
@@ -33,7 +41,7 @@
     --radius-card: 20px; --radius-button: 12px;
     --space-xs: 4px; --space-s: 8px; --space-m: 16px; --space-l: 24px; --space-xl: 40px; --space-xxl: 64px;
     --hairline: 0.5px solid var(--mist);
-    --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    --font: Manrope, -apple-system, BlinkMacSystemFont, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root { --snow: #2B2C2D; --pale: #353636; --silver: #4A4A4B; --stone: #5D5D5E; --mist: #6B6C6C;
@@ -61,7 +69,7 @@
   .feld svg.strich { width: 100%; height: 54px; display: block; }
   .feld .qrzeile { display: flex; align-items: center; gap: 12px; width: 100%; }
   .feld svg.qr { width: 84px; height: 84px; flex: none; display: block; }
-  .nr { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: #2B2C2D; margin-top: 4px; text-align: center; overflow-wrap: anywhere; }
+  .nr { font: 400 12px var(--font); font-variant-numeric: tabular-nums; color: #2B2C2D; margin-top: 4px; text-align: center; overflow-wrap: anywhere; }
   .feld .qrzeile .nr { font-size: 14px; text-align: left; margin: 0; }
   .nr.gross { font-size: 24px; color: #111111; letter-spacing: .04em; margin: 6px 0; }
   /* Fehler: Aprikot-Fläche, Charcoal-Text, immer mit Symbol */
@@ -105,7 +113,7 @@
     border: 0; border-radius: var(--radius-button); padding: 12px; min-height: 44px; }
   input:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; }
   input::placeholder, textarea::placeholder { color: var(--text-2); }
-  input.mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  input.mono { font-variant-numeric: tabular-nums; letter-spacing: .02em; }
   textarea { height: 150px; font: 13px ui-monospace, Menlo, monospace; }
   .arten { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .arten button { min-height: 44px; padding: 8px; border-radius: var(--radius-button); background: var(--pale); font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
@@ -169,7 +177,7 @@
     <button data-art="ean13"><svg viewBox="0 0 22 16"><path d="M0 0h2v16H0zM3 0h1v16H3zM6 0h2v16H6zM10 0h1v16h-1zM13 0h3v16h-3zM17 0h1v16h-1zM20 0h2v16h-2z"/></svg>EAN-13 <small>Ziffern</small></button>
     <button data-art="code128"><svg viewBox="0 0 22 16"><path d="M0 0h1v16H0zM2 0h2v16H2zM6 0h1v16H6zM8 0h3v16H8zM12 0h1v16h-1zM15 0h2v16h-2zM19 0h1v16h-1zM21 0h1v16h-1z"/></svg>Code 128 <small>Text</small></button>
     <button data-art="qr"><svg viewBox="0 0 22 16"><path d="M3 0h6v6H3zM4 1v4h4V1zM13 0h6v6h-6zM14 1v4h4V1zM3 10h6v6H3zM4 11v4h4v-4zM11 8h2v2h-2zM14 10h2v2h-2zM17 12h2v4h-2zM11 13h3v3h-3z"/></svg>QR-Code</button>
-    <button data-art="nummer"><svg viewBox="0 0 22 16"><text x="11" y="13" font-size="13" font-weight="700" text-anchor="middle" font-family="system-ui">123</text></svg>Nur Nummer</button>
+    <button data-art="nummer"><svg viewBox="0 0 22 16"><text x="11" y="13" font-size="13" font-weight="700" text-anchor="middle" font-family="Manrope, system-ui">123</text></svg>Nur Nummer</button>
   </div>
   <label for="fCode" id="fCodeLabel">Code</label><input id="fCode" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false">
   <label for="fNummer">Angezeigte Nummer (leer = wie Code)</label><input id="fNummer" class="mono" autocomplete="off" autocapitalize="off" spellcheck="false">
