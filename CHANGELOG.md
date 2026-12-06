@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.3.1 – 06.12.2026
+- Korrektur zu v2.3.0 (Wunsch Matthias: „nur das Symbol“): **App-Schrift wieder Systemschrift**, `fonts/` entfernt. Stattdessen **App-Symbol** nach Designkonzept 06.12.2026: KARTEN jetzt in **Manrope** halbfett (bisher Inter), sonst gleich (Pale Gray, Charcoal, Querstrich Mint). Schrift für den Generator: `werkzeuge/Manrope-SemiBold.ttf` (OFL).
+- `sw.js` karten-7, Symbol `?v=4`. Geprüft: `tests/browser.js` ohne Fehler. Am iPhone: neues Symbol erscheint erst nach Löschen und Neuanlegen auf dem Home-Bildschirm (vorher Liste kopieren!).
+
 ## v2.3.0 – 06.12.2026
 - **Designkonzept Stand 06.12.2026** (jetzt eigenes Repository `dilitzd/Designkonzept`): Schrift **Manrope** statt Systemschrift, auch für Nummern unter den Codes (Ziffern gleich breit). Farben, Akzent (Standard Soft Mint) und Aprikot unverändert.
 - Manrope (SIL Open Font License) lokal in `fonts/` (ca. 40 KB), im Offline-Speicher enthalten (`sw.js` karten-6). Kein Laden aus dem Netz.

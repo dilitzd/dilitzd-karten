@@ -1,4 +1,0 @@
-Manrope (variable Schrift, Stärken 200–800) – SIL Open Font License 1.1, siehe OFL.txt.
-Dateien unverändert aus dem npm-Paket @fontsource-variable/manrope 5.3.2:
-files/manrope-latin-wght-normal.woff2 → manrope-latin.woff2, files/manrope-latin-ext-wght-normal.woff2 → manrope-latin-ext.woff2.
-Lokal abgelegt, damit die App ohne Netz läuft (nie von einem CDN laden).

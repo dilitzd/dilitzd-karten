@@ -1,13 +1,14 @@
-"""App-Symbol „Karten“ nach dem Designkonzept (Widgets/design/Designkonzept.md): Fläche Pale Gray ohne Verlauf,
-KARTEN in gesperrten Versalien (Inter SemiBold, Charcoal), darunter Querstrich in Soft Mint.
+"""App-Symbol „Karten“ nach dem Designkonzept (Repository dilitzd/Designkonzept, Stand 06.12.2026): Fläche Pale Gray ohne Verlauf,
+KARTEN in gesperrten Versalien (Manrope SemiBold, Charcoal), darunter Querstrich in Soft Mint.
 Schreibt symbol-180.png, symbol-192.png, symbol-512.png ins Repository.
-Aufruf: python3 werkzeuge/symbol.py   (Schrift Inter unter /usr/share/fonts/opentype/inter/; danach VERSION in sw.js
+Aufruf: python3 werkzeuge/symbol.py   (Schrift werkzeuge/Manrope-SemiBold.ttf, OFL – aus @fontsource-variable/manrope 5.3.2,
+Gewicht 600 mit fontTools festgelegt; danach VERSION in sw.js
 und ?v= am apple-touch-icon erhöhen)"""
 import os
 from PIL import Image, ImageDraw, ImageFont
 
 WURZEL = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-SCHRIFT = "/usr/share/fonts/opentype/inter/Inter-SemiBold.otf"
+SCHRIFT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Manrope-SemiBold.ttf")
 PALE, CHARCOAL, MINT = (0xED, 0xEE, 0xF0), (0x2B, 0x2C, 0x2D), (0x87, 0xAF, 0x9F)
 
 def symbol(g, T=1024):

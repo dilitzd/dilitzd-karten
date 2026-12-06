@@ -3,7 +3,7 @@
 Kunden- und Mitgliedskarten als Web-App für den Home-Bildschirm (iPhone, ohne Netz nutzbar).
 
 - **Jede Karte in der Farbe ihres Geschäfts/Vereins** (Auswahl oder eigenes Farbrad), Schrift passt sich automatisch an (hell/dunkel je nach Farbe).
-- **Hell und dunkel** nach Systemeinstellung des iPhones (Designkonzept: Pale Gray, Akzent Soft Mint, Fehler auf Aprikot, Schrift Manrope – lokal, auch ohne Netz). Die große Ansicht mit dem Code bleibt immer hell.
+- **Hell und dunkel** nach Systemeinstellung des iPhones (Designkonzept: Pale Gray, Akzent Soft Mint, Fehler auf Aprikot). Die große Ansicht mit dem Code bleibt immer hell.
 - **„+“ oben rechts:** neue Karte – Name, Farbe, Art (Strichcode EAN-13, Strichcode Code 128, QR-Code, nur Nummer), Code, angezeigte Nummer, Beschreibung; Vorschau beim Tippen. Die Art wird beim Tippen vorgeschlagen (12–13 Ziffern → EAN-13, Link/Umlaute/lang → QR, sonst Code 128), bis man selbst eine wählt.
 - **Aus Foto lesen** (im Formular oder Menü „+ Karte aus Foto“): Foto aufnehmen oder aus der Mediathek wählen → Code und Art werden erkannt, die Farbe aus dem Foto vorgeschlagen; nur den Namen selbst eintragen. Liest EAN-13, UPC-A (wird zu EAN-13), Code 128 und QR; andere Codes (z. B. EAN-8, Code 39, Data Matrix) werden als Nummer übernommen. Läuft im Gerät, das Foto wird nicht gespeichert.
 - **Antippen:** große Ansicht, Code dunkel auf Weiß (für Kassenscanner), oben Band in der Kartenfarbe; Wischen = nächste Karte; Bildschirm bleibt an (wenn das Gerät es erlaubt).
@@ -16,7 +16,6 @@ Kunden- und Mitgliedskarten als Web-App für den Home-Bildschirm (iPhone, ohne N
 |---|---|
 | `index.html` | App (Gestaltung, Liste, Formular, große Ansicht) |
 | `codes.js` | Code-Erzeuger EAN-13, Code 128, QR |
-| `fonts/` | Schrift Manrope (SIL Open Font License), lokal – siehe `fonts/LIESMICH.txt` |
 | `lib/` | zxing-wasm 3.1.6 (MIT) zum Lesen von Codes aus Fotos – lädt erst beim ersten Foto (siehe `lib/LIESMICH.txt`) |
 | `sw.js` | Offline-Speicher – bei jeder neuen Fassung `VERSION` erhöhen |
 | `manifest.webmanifest`, `symbol-*.png` | Name und Symbol für den Home-Bildschirm (Symbol erzeugt `werkzeuge/symbol.py`) |
